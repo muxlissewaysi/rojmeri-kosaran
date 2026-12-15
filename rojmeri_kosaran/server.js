@@ -1,4 +1,4 @@
-const express=require('express');const session=require('express-session');const Database=require('better-sqlite3');const XLSX=require('xlsx');const path=require('path');
+const express=require('express');const session=require('express-session');const Database=require('better-sqlite3');const writeXlsxFile=require('write-excel-file/node');const path=require('path');
 const app=express();require('fs').mkdirSync(path.join(__dirname,'db'),{recursive:true});const db=new Database(path.join(__dirname,'db','attendance.sqlite'));db.pragma('journal_mode=WAL');
 db.exec(`CREATE TABLE IF NOT EXISTS employees(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT UNIQUE NOT NULL,active INTEGER DEFAULT 1);CREATE TABLE IF NOT EXISTS attendance(id INTEGER PRIMARY KEY AUTOINCREMENT,employee_id INTEGER NOT NULL,date TEXT NOT NULL,arrival TEXT,departure TEXT,leave INTEGER DEFAULT 0,FOREIGN KEY(employee_id) REFERENCES employees(id));CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);CREATE TABLE IF NOT EXISTS quotes(id INTEGER PRIMARY KEY AUTOINCREMENT,text TEXT NOT NULL,active INTEGER DEFAULT 1);CREATE TABLE IF NOT EXISTS rules(id INTEGER PRIMARY KEY AUTOINCREMENT,text TEXT NOT NULL,active INTEGER DEFAULT 1);CREATE TABLE IF NOT EXISTS fonts(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL UNIQUE,mime TEXT NOT NULL,data TEXT NOT NULL);CREATE TABLE IF NOT EXISTS backgrounds(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL,mime TEXT NOT NULL,data TEXT NOT NULL);`);
 const setting=(key,fallback)=>{const r=db.prepare('SELECT value FROM settings WHERE key=?').get(key);if(r)return r.value;db.prepare('INSERT OR IGNORE INTO settings(key,value) VALUES(?,?)').run(key,fallback);return fallback};
@@ -173,5 +173,43 @@ app.put('/api/admin/rules/:id',auth('admin'),(req,res)=>{const text=(req.body.te
 app.delete('/api/admin/rules/:id',auth('admin'),(req,res)=>{db.prepare('DELETE FROM rules WHERE id=?').run(Number(req.params.id));res.json({ok:true})});
 app.post('/api/attendance',auth('staff'),(req,res)=>{const id=Number(req.body.employeeId),type=req.body.type,date=today(),time=now();const e=db.prepare('SELECT id FROM employees WHERE id=? AND active=1').get(id);if(!e)return res.status(404).json({error:'کارمەند نەدۆزرایەوە'});let row=db.prepare('SELECT * FROM attendance WHERE employee_id=? AND date=?').get(id,date);if(!row){if(type!=='arrival')return res.status(400).json({error:'سەرەتا هاتن تۆمار بکە'});db.prepare('INSERT INTO attendance(employee_id,date,arrival,departure,leave) VALUES(?,?,?,NULL,0)').run(id,date,time);row=db.prepare('SELECT * FROM attendance WHERE id=last_insert_rowid()').get()}else{if(row.leave)return res.status(400).json({error:'ئەم کارمەندە مۆڵەتی بۆ ئەم ڕۆژە تۆمارکراوە'});if(type==='arrival'){if(row.arrival)return res.status(400).json({error:'هاتوونەکە پێشتر تۆمار کراوە'});db.prepare('UPDATE attendance SET arrival=? WHERE id=?').run(time,row.id)}else{if(!row.arrival)return res.status(400).json({error:'سەرەتا هاتن تۆمار بکە'});if(row.departure)return res.status(400).json({error:'ڕۆشتنەکە پێشتر تۆمار کراوە'});db.prepare('UPDATE attendance SET departure=? WHERE id=?').run(time,row.id)}}res.json({ok:true,time})});
 app.get('/api/admin/attendance',auth('admin'),(req,res)=>{const from=req.query.from||'0000-01-01',to=req.query.to||'9999-12-31';res.json(db.prepare(`SELECT a.id,a.date,a.arrival,a.departure,a.leave,e.name FROM attendance a JOIN employees e ON e.id=a.employee_id WHERE a.date BETWEEN ? AND ? ORDER BY a.date DESC,e.name`).all(from,to))});
-app.get('/api/admin/export',auth('admin'),(req,res)=>{const rows=db.prepare(`SELECT e.name AS 'ناوی کارمەند',a.date AS 'بەروار',COALESCE(a.arrival,'') AS 'کاتی هاتن',COALESCE(a.departure,'') AS 'کاتی ڕۆشتن',CASE WHEN a.leave=1 THEN 'مۆڵەت' ELSE '' END AS 'دۆخ' FROM attendance a JOIN employees e ON e.id=a.employee_id ORDER BY a.date DESC,e.name`).all();const wb=XLSX.utils.book_new(),ws=XLSX.utils.json_to_sheet(rows);ws['!cols']=[{wch:28},{wch:15},{wch:15},{wch:15},{wch:15}];XLSX.utils.book_append_sheet(wb,ws,'رۆژمێری کۆساران');const buf=XLSX.write(wb,{type:'buffer',bookType:'xlsx'});res.setHeader('Content-Disposition','attachment; filename="rojmeri-kosaran.xlsx"');res.type('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').send(buf)});
+app.get('/api/admin/export',auth('admin'),async(req,res)=>{
+  try {
+    const rows=db.prepare(`SELECT
+      e.name AS name,
+      a.date AS date,
+      COALESCE(a.arrival,'') AS arrival,
+      COALESCE(a.departure,'') AS departure,
+      CASE WHEN a.leave=1 THEN 'مۆڵەت' ELSE '' END AS status
+      FROM attendance a
+      JOIN employees e ON e.id=a.employee_id
+      ORDER BY a.date DESC,e.name`).all();
+
+    const formatExcelTime=(time)=>{
+      if(!time)return '';
+      const m=String(time).match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+      if(!m)return String(time);
+      let h=Number(m[1]);
+      if(h>23)return String(time);
+      const ap=h>=12?'PM':'AM';
+      h=h%12||12;
+      return `${String(h).padStart(2,'0')}:${m[2]}:${m[3]||'00'} ${ap}`;
+    };
+    const data=[
+      ['ناوی کارمەند','بەروار','کاتی هاتن','کاتی ڕۆشتن','دۆخ'],
+      ...rows.map(r=>[r.name,r.date,formatExcelTime(r.arrival),formatExcelTime(r.departure),r.status])
+    ].map(row=>row.map(value=>({value:String(value??''),type:String})));
+
+    const buffer=await writeXlsxFile(data,{
+      sheet:'ڕۆژمێری کۆساران',
+      columns:[{width:28},{width:15},{width:15},{width:15},{width:15}]
+    }).toBuffer();
+
+    res.setHeader('Content-Disposition','attachment; filename="rojmeri-kosaran-12h.xlsx"');
+    res.type('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').send(buffer);
+  } catch(err) {
+    console.error('Excel export failed:',err);
+    res.status(500).json({error:'دەرکردنی ڕاپۆرتی Excel سەرکەوتوو نەبوو'});
+  }
+});
 app.get('*',(req,res)=>res.sendFile(path.join(__dirname,'public','index.html')));app.listen(process.env.PORT||3000,()=>console.log('Rojmeri Kosaran running on port '+(process.env.PORT||3000)));
