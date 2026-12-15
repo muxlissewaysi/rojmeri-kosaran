@@ -1,5 +1,5 @@
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:var(--staff-font,"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif);background:#f4f7fb;color:#172033}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px}.wrap{max-width:1100px;margin:auto;padding:24px}.card{background:white;border-radius:18px;padding:24px;box-shadow:0 8px 30px #0000000d;margin-bottom:20px}.brand{text-align:center;margin:25px 0}.brand h1{margin:0 0 8px}.muted{color:#667085}.login{max-width:430px;margin:8vh auto}.field{margin:12px 0}.field label,.credentials-grid label{display:block;margin-bottom:6px;font-weight:bold}.field input,.field select,.credentials-grid input{width:100%;padding:12px;border:1px solid #d0d5dd;border-radius:10px;background:white}.primary{background:#1769e0;color:#fff}.danger{background:#dc3545;color:#fff}.green{background:#159447;color:#fff}.orange{background:#d97706;color:#fff}.ghost{background:#eef2f7}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.big{font-size:18px;width:100%}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px;direction:ltr}th,td{padding:12px;border-bottom:1px solid #eaecf0;text-align:center;vertical-align:middle}th{background:#f8fafc;font-weight:800}th:first-child,td:first-child{text-align:right;direction:rtl}.time-cell{direction:ltr;font-family:"Segoe UI",Arial,sans-serif;white-space:nowrap}.error{background:#fff1f0;color:#b42318;padding:10px;border-radius:10px;margin-top:10px}.success{background:#ecfdf3;color:#027a48;padding:10px;border-radius:10px;margin-top:10px}.hidden{display:none}.grow-input{flex:1;padding:12px;border:1px solid #d0d5dd;border-radius:10px}.credentials-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}.small-btn{padding:8px 10px;font-size:14px}
-.staff-full{height:100vh;min-height:600px;overflow:hidden;background-image:var(--staff-bg-image,linear-gradient(135deg,var(--staff-bg-a,#f8fafc),var(--staff-bg-b,#eef4f8)));background-size:cover;background-position:center;background-repeat:no-repeat;display:flex;flex-direction:column;transition:background .5s ease}.staff-header{position:relative;display:flex;justify-content:center;align-items:center;padding:12px 30px;min-height:76px}.staff-brand{text-align:center}.header-actions{position:absolute;right:30px;top:18px}.staff-title{font-size:clamp(24px,3vw,38px);font-weight:900}.staff-subtitle{color:#667085;margin-top:3px}.staff-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:8px 28px 20px}.quote-card{width:min(900px,90vw);text-align:center}.quote-label{font-size:14px;color:#667085;margin-bottom:4px}.quote{font-family:var(--quote-font,var(--staff-font));font-size:var(--quote-size,28px);font-weight:700;line-height:1.5;min-height:45px;opacity:1;transition:opacity .4s ease,transform .4s ease}.quote:not(.quote-show){opacity:.65}.clock-frame{display:inline-block;padding:8px;border-radius:30px;background:linear-gradient(to bottom,#d71920 0 33.33%,#fff 33.33% 66.66%,#1eb53a 66.66% 100%);box-shadow:0 10px 30px #00000018}.clock{min-width:min(680px,80vw);padding:28px 50px;border-radius:22px;background:#172033;color:#fff;font-size:clamp(58px,8vw,105px);font-weight:900;letter-spacing:2px;direction:ltr;line-height:1;text-align:center;text-shadow:0 2px 8px #0006}.clock-date{font-size:clamp(17px,2vw,24px);color:#667085;margin-top:-2px}.staff-panel{width:min(760px,90vw);background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 8px 30px #0000000d}.employee-select{width:100%;padding:13px 18px;border:1px solid #d0d5dd;border-radius:12px;background:#fff;font-size:19px}.staff-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.staff-btn{font-size:22px;padding:13px}.staff-btn:disabled{opacity:.45;cursor:not-allowed}.today-status{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.status-box{border:1px solid #e4e7ec;border-radius:13px;padding:10px;text-align:center;background:#f8fafc}.status-box span{display:block;color:#667085;margin-bottom:4px}.status-box strong{font-size:23px;direction:ltr;display:block}.logout-btn{white-space:nowrap}
+.staff-full{height:100vh;min-height:600px;overflow:hidden;background-color:#f7f1e3;background-image:var(--staff-bg-image,radial-gradient(circle at center,#f7d76e 0 10px,transparent 10px 100%),linear-gradient(45deg,rgba(136,35,35,.10) 25%,transparent 25% 50%,rgba(136,35,35,.10) 50% 75%,transparent 75% 100%),linear-gradient(-45deg,rgba(32,99,61,.08) 25%,transparent 25% 50%,rgba(32,99,61,.08) 50% 75%,transparent 75% 100%),linear-gradient(135deg,var(--staff-bg-a,#fbf6ea),var(--staff-bg-b,#efe3c8)));background-size:140px 140px,44px 44px,44px 44px,cover;background-position:center,0 0,22px 22px,center;background-repeat:repeat,repeat,repeat,no-repeat;display:flex;flex-direction:column;transition:background .5s ease}.staff-header{position:relative;display:flex;justify-content:center;align-items:center;padding:12px 30px;min-height:76px}.staff-brand{text-align:center}.header-actions{position:absolute;right:30px;top:18px}.staff-title{font-size:clamp(24px,3vw,38px);font-weight:900}.staff-subtitle{color:#667085;margin-top:3px}.staff-main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:8px 28px 20px}.quote-card{width:min(900px,90vw);text-align:center}.quote-label{font-size:14px;color:#667085;margin-bottom:4px}.quote{font-family:var(--quote-font,var(--staff-font));font-size:var(--quote-size,28px);font-weight:700;line-height:1.5;min-height:45px;opacity:1;transition:opacity .4s ease,transform .4s ease}.quote:not(.quote-show){opacity:.65}.clock-frame{display:inline-block;padding:8px;border-radius:30px;background:linear-gradient(to bottom,#d71920 0 33.33%,#fff 33.33% 66.66%,#1eb53a 66.66% 100%);box-shadow:0 10px 30px #00000018}.clock{min-width:min(680px,80vw);padding:28px 50px;border-radius:22px;background:#172033;color:#fff;font-size:clamp(58px,8vw,105px);font-weight:900;letter-spacing:2px;direction:ltr;line-height:1;text-align:center;text-shadow:0 2px 8px #0006}.clock-date{font-size:clamp(17px,2vw,24px);color:#667085;margin-top:-2px}.staff-panel{width:min(760px,90vw);background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 8px 30px #0000000d}.employee-select{width:100%;padding:13px 18px;border:1px solid #d0d5dd;border-radius:12px;background:#fff;font-size:19px}.staff-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.staff-btn{font-size:22px;padding:13px}.staff-btn:disabled{opacity:.45;cursor:not-allowed}.today-status{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.status-box{border:1px solid #e4e7ec;border-radius:13px;padding:10px;text-align:center;background:#f8fafc}.status-box span{display:block;color:#667085;margin-bottom:4px}.status-box strong{font-size:23px;direction:ltr;display:block}.logout-btn{white-space:nowrap}
 @media(max-width:700px){.header-actions{position:static}.staff-header{justify-content:space-between;padding:10px 15px}.wrap{padding:12px}.card{padding:16px}.credentials-grid{grid-template-columns:1fr}.staff-header{padding:12px 15px}.staff-main{gap:9px;padding:4px 12px 12px}.clock{min-width:0;width:88vw;padding:22px 10px;font-size:clamp(42px,13vw,72px)}.clock-frame{padding:5px}.quote{font-size:var(--quote-size,28px);min-height:40px}.staff-panel{padding:10px;width:94vw}.employee-select{font-size:17px}.staff-buttons,.today-status{grid-template-columns:1fr 1fr}.staff-btn{font-size:19px;padding:11px}.status-box strong{font-size:19px}.staff-subtitle{font-size:13px}.staff-title{font-size:23px}}
 @media(max-height:720px){.staff-header{padding:9px 20px}.staff-main{gap:6px;padding-bottom:8px}.quote{font-size:var(--quote-size,28px);min-height:30px}.clock{padding:16px 30px;font-size:clamp(42px,8vh,72px)}.staff-panel{padding:8px 12px}.employee-select{padding:9px}.staff-btn{padding:9px}.today-status{margin-top:8px}.status-box{padding:7px}}
 .header-actions{display:flex;gap:8px;align-items:center}.staff-layout{width:min(1500px,96vw);height:100%;display:grid;grid-template-columns:minmax(250px,330px) minmax(0,1fr);gap:30px;align-items:center}.staff-center{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}.rules-panel{height:min(520px,70vh);display:flex;flex-direction:column;justify-content:center}.rules-title{font-size:18px;font-weight:900;margin-bottom:10px}.rules-box{height:390px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:hidden;transition:transform .28s ease,opacity .28s ease}.rules-box.rules-moving{transform:translateY(10px);opacity:.35}.rule-item{font-family:var(--rule-font,var(--staff-font));font-size:var(--rule-size,18px);min-height:78px;padding:12px 14px;border-radius:18px;background:#ffffffd9;border:1px solid #e4e7ec;box-shadow:0 8px 24px #0000000a;display:flex;align-items:center;gap:12px;line-height:1.55;transition:all .35s ease}.rule-dot{min-width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eef2f7;font-weight:900}.rule-main{min-height:112px;background:#172033;color:#fff;border-color:#172033;box-shadow:0 14px 34px #00000020;font-family:var(--rule-main-font,var(--rule-font,var(--staff-font)));font-size:var(--rule-main-size,20px);font-weight:800;transform:scale(1.03)}.rule-main .rule-dot{background:#fff;color:#172033}.flag-wrap{position:relative;width:min(430px,48vw);height:110px;margin-bottom:10px;display:flex;justify-content:center;align-items:center}.flag-glow{position:absolute;width:88%;height:75%;border-radius:50%;background:#d7192030;filter:blur(24px);animation:flagGlow 3s ease-in-out infinite}.kurdish-flag{position:relative;width:390px;max-width:90%;height:92px;display:flex;flex-direction:column;overflow:hidden;border-radius:7px;box-shadow:0 12px 26px #00000022;transform:perspective(500px) rotateY(-2deg);animation:flagWave 3.8s ease-in-out infinite}.kurdish-flag>div{height:33.333%}.flag-red{background:#d71920}.flag-white{background:#fff;position:relative;display:grid;place-items:center}.flag-green{background:#1eb53a}.sun-symbol{font-size:48px;line-height:1;color:#f7d116;font-family:Arial,sans-serif;text-shadow:0 1px 2px #0001}.quote-card{width:min(760px,90vw);text-align:center;margin:5px 0}.quote{font-family:var(--quote-font,var(--staff-font));font-size:var(--quote-size,28px);font-weight:700;line-height:1.45;min-height:40px;opacity:1;transform:translateY(0);transition:opacity .3s ease,transform .3s ease}.quote-out{opacity:0;transform:translateY(10px)}.admin-list{margin-top:14px;display:grid;gap:9px}.admin-item{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}.admin-item input{width:100%;padding:11px;border:1px solid #d0d5dd;border-radius:10px}.admin-item button{white-space:nowrap}
@@ -16,3 +16,297 @@
 @supports not (color-mix(in srgb, red 20%, transparent)){.clock-frame{box-shadow:0 10px 30px #00000018}}
 
 .staff-title{color:var(--title-color,#172033)}.rules-title{color:var(--rule-color,#172033)}.quote{color:var(--quote-color,#1769e0)}
+
+/* Staff header video; scoped layout, no changes to existing sections. */
+.staff-header{position:relative}
+.staff-logo-wrap{position:absolute;left:14px;top:8px;z-index:5;width:200px;display:flex;align-items:center;justify-content:flex-start}
+.staff-logo-image{display:block;width:190px;max-width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.16))}
+@media(max-width:700px){.staff-header{flex-wrap:wrap}.staff-logo-wrap{position:static;width:140px;flex:0 0 140px}.staff-logo-image{width:132px}}
+
+/* Kurdish folklore dark theme – staff view only */
+.staff-full {
+  position: relative;
+  isolation: isolate;
+  background-color: #111d29;
+  background-image: linear-gradient(rgba(11, 17, 27, .11),rgba(11, 17, 27, .11)),
+                    url('/kurdish-dark-folklore.png') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+.staff-full > .staff-header,
+.staff-full > .staff-main {position: relative; z-index: 2}
+.staff-full .staff-title,
+.staff-full .rules-title {color: #fff1d8}
+.staff-full .staff-subtitle,
+.staff-full .clock-date,
+.staff-full .quote-label {color: #e8dcc8}
+.staff-full .quote {color: #ffedcf}
+.staff-full .staff-logo-wrap {
+  position: absolute;
+  left: 8px;
+  right: auto;
+  top: 3px;
+  width: 150px;
+  height: 122px;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+}
+.staff-full .staff-logo-image {
+  display: block;
+  width: 112px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  padding: 7px;
+  background: rgba(245,237,215,.90);
+  border: 1px solid rgba(255,224,153,.5);
+  border-radius: 18px;
+  box-shadow: 0 5px 22px rgba(0,0,0,.35);
+  filter: none;
+}
+.folklore-tassel {
+  position: absolute;
+  z-index: 4;
+  width: 65px;
+  height: 100px;
+  pointer-events: none;
+  background: url('/folklore-tassel.svg') center / contain no-repeat;
+  transform-origin: top center;
+  animation: gentle-kurdish-tassel 5.3s ease-in-out infinite alternate;
+}
+.tassel-top-left {top: 4px; left: 18px; transform-origin: top left}
+.tassel-top-right {top: 4px; right: 18px; animation-delay: -2.3s}
+.tassel-bottom-left {bottom: 0; left: 18px; transform: rotate(180deg); animation: gentle-kurdish-tassel-bottom 6s ease-in-out infinite alternate}
+.tassel-bottom-right {bottom: 0; right: 18px; transform: rotate(180deg); animation: gentle-kurdish-tassel-bottom 5.8s ease-in-out infinite alternate; animation-delay: -1.5s}
+@keyframes gentle-kurdish-tassel {
+  0% {transform: rotate(-3deg) translateX(-1px)}
+  50% {transform: rotate(0deg) translateX(1px)}
+  100% {transform: rotate(3deg) translateX(2px)}
+}
+@keyframes gentle-kurdish-tassel-bottom {
+  0% {transform: rotate(177deg) translateX(-1px)}
+  50% {transform: rotate(180deg)}
+  100% {transform: rotate(183deg) translateX(2px)}
+}
+@media (max-width: 700px) {
+  .staff-full .staff-logo-wrap {left: 4px; top: 4px; width: 90px; height: 80px; flex: none; position: absolute}
+  .staff-full .staff-logo-image {width: 69px; padding: 4px; border-radius: 12px}
+  .staff-full .staff-header {padding-left: 90px; min-height: 84px}
+  .staff-full .staff-title {font-size: 19px}
+  .staff-full .staff-subtitle {font-size: 11px}
+  .folklore-tassel {width: 36px; height: 68px; opacity: .8}
+  .tassel-top-left,.tassel-bottom-left {left: 3px}
+  .tassel-top-right,.tassel-bottom-right {right: 3px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .folklore-tassel {animation: none}
+  .tassel-bottom-left,.tassel-bottom-right {transform: rotate(180deg)}
+}
+
+/* User-approved corrections: no extra tassels; transparent logo, true centered controls. */
+.staff-full .staff-logo-wrap {
+  position:absolute; top:3px; left:8px; right:auto;
+  width:115px; height:120px; z-index:5;
+  display:flex; justify-content:center; align-items:center;
+}
+.staff-full .staff-logo-image {
+  width:108px; height:auto; max-height:112px;
+  object-fit:contain; padding:0; background:transparent;
+  border:0; border-radius:0; box-shadow:none; filter:none;
+}
+.staff-full .staff-header {min-height:118px; padding-top:30px; padding-bottom:6px}
+.staff-full .staff-brand {transform:translateY(8px);max-width:calc(100% - 410px)}
+.staff-full .staff-title {
+  font-size:clamp(29px,3.7vw,53px);
+  font-weight:900; letter-spacing:1.2px; line-height:1.45;
+  text-shadow:0 2px 12px #0009;
+}
+.staff-kurdish-date {
+  display:block; color:#f4d58a; font-weight:800;
+  font-size:clamp(15px,1.5vw,21px); line-height:1.7;
+  text-shadow:0 2px 7px #0009;
+}
+/* The center column is geometrically centered in the viewport. */
+.staff-full .staff-layout {
+  width:100%; max-width:100%;
+  display:grid; direction:rtl;
+  grid-template-columns:minmax(220px,1fr) minmax(0,760px) minmax(220px,1fr);
+  column-gap:12px; justify-content:center; align-items:center;
+}
+.staff-full .rules-panel {grid-column:1; grid-row:1; max-width:340px; width:100%; justify-self:center}
+.staff-full .staff-center {grid-column:2; grid-row:1; width:100%; justify-self:center}
+.staff-full .quote-card,.staff-full .staff-panel {max-width:100%}
+@media(max-width:1050px) and (min-width:801px) {
+ .staff-full .staff-layout {grid-template-columns:minmax(165px,1fr) minmax(0,620px) minmax(165px,1fr);column-gap:6px}
+ .staff-full .rules-panel {max-width:260px}
+ .staff-full .staff-brand {max-width:calc(100% - 340px)}
+}
+@media(max-width:800px) {
+ .staff-full .staff-layout {display:flex;flex-direction:column;justify-content:flex-start;gap:8px;overflow:auto}
+ .staff-full .rules-panel {width:94vw;max-width:none}
+ .staff-full .staff-center {width:100%}
+ .staff-full .staff-header {min-height:100px; padding:18px 12px 8px 92px; justify-content:center}
+ .staff-full .staff-brand {max-width:100%;transform:translateY(3px)}
+ .staff-full .staff-title {font-size:clamp(19px,4vw,27px);letter-spacing:0}
+ .staff-kurdish-date {font-size:13px}
+ .staff-full .staff-logo-wrap {left:5px;top:5px; width:82px;height:86px;flex:none}
+ .staff-full .staff-logo-image {width:78px;max-height:82px;padding:0;box-shadow:none;background:transparent;border:0}
+}
+@media(max-height:720px) and (min-width:801px) {
+ .staff-full .staff-header {min-height:98px;padding-top:12px}
+ .staff-full .staff-brand {transform:translateY(4px)}
+ .staff-full .staff-title {font-size:clamp(26px,3vw,39px)}
+}
+
+/* Requested finishing adjustments: title contrast and position; remove flag above clock. */
+.staff-full .staff-header {
+  min-height: 154px;
+  padding-top: 55px;
+  padding-bottom: 10px;
+}
+.staff-full .staff-brand {
+  transform: translateY(16px);
+}
+.staff-full .staff-title {
+  color: #fff4d9 !important;
+  -webkit-text-stroke: .35px rgba(109,64,23,.5);
+  letter-spacing: 1.7px;
+  text-shadow: 0 3px 3px rgba(0,0,0,.95), 0 0 12px rgba(0,0,0,.8), 0 0 27px rgba(240,182,90,.18);
+}
+.staff-full .staff-kurdish-date {
+  color: #ffe2a0;
+  text-shadow: 0 2px 4px #000, 0 0 10px #000b;
+  margin-top: 7px;
+}
+@media(max-width:800px){
+  .staff-full .staff-header {min-height:127px; padding-top:35px; padding-bottom:8px;}
+  .staff-full .staff-brand {transform:translateY(8px)}
+  .staff-full .staff-title {letter-spacing:.3px}
+  .staff-full .staff-kurdish-date {margin-top:4px}
+}
+@media(max-height:720px) and (min-width:801px){
+  .staff-full .staff-header {min-height:115px; padding-top:24px; padding-bottom:4px}
+  .staff-full .staff-brand {transform:translateY(7px)}
+}
+
+/* Staff view without rules sidebar: keep time and attendance controls centered. */
+.staff-full .staff-layout{display:flex;align-items:center;justify-content:center;width:min(1200px,96vw);margin-inline:auto;gap:0;}
+.staff-full .staff-center{width:min(800px,100%);margin-inline:auto;}
+@media(max-width:800px){.staff-full .staff-layout{display:flex;justify-content:flex-start;align-items:center;flex-direction:column;}}
+
+/* Admin background selector */
+.builtin-bg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:17px 0}
+.builtin-bg-card{overflow:hidden;background:#fff;border:2px solid #e2e8f0;border-radius:15px;display:flex;flex-direction:column;gap:10px;padding:8px}
+.builtin-bg-card.chosen{border-color:#138350;box-shadow:0 0 0 2px #13835022}
+.builtin-bg-thumb{height:110px;border-radius:10px;background-position:center;background-size:cover;background-color:#243347}
+.builtin-bg-info{display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:36px;font-size:14px}
+.chosen-mark{font-size:12px;color:#138350;white-space:nowrap}
+.builtin-bg-card button:disabled{opacity:.55;cursor:default}
+.staff-full{background-image:linear-gradient(#10192615,#10192615),var(--chosen-staff-bg,url('/kurdish-dark-folklore.png')) !important}
+/* Gentle illumination around the existing Kurdistan flag-coloured clock border */
+.staff-full .clock-frame{position:relative;isolation:isolate;box-shadow:0 0 10px #f8e2a970,0 0 27px #eac76a55,0 0 48px #f6eac035,0 10px 30px #0006;animation:kosaran-clock-light 5s ease-in-out infinite alternate}
+@keyframes kosaran-clock-light{0%{box-shadow:0 0 10px #ffe29a80,0 0 25px #d7192044,0 0 45px #1eb53a22,0 10px 30px #0006}100%{box-shadow:0 0 15px #ffe29ac0,0 0 36px #d7192066,0 0 54px #1eb53a44,0 10px 30px #0006}}
+@media(prefers-reduced-motion:reduce){.staff-full .clock-frame{animation:none}}
+
+.staff-full.light-folklore .staff-title{color:#24352d!important;text-shadow:0 2px 4px #ffffffcf,0 0 14px #ffffffa8;-webkit-text-stroke:0}
+.staff-full.light-folklore .staff-kurdish-date{color:#6a472b;text-shadow:0 1px 2px #fff}
+.staff-full.light-folklore .staff-subtitle,.staff-full.light-folklore .clock-date,.staff-full.light-folklore .quote-label{color:#34483b}
+.staff-full.light-folklore .quote{color:#263d33;text-shadow:0 1px 4px #fff}
+
+/* Admin-selected palette: always honor saved quote color, including on folklore themes. */
+.staff-full .quote, .staff-full.light-folklore .quote {color:var(--quote-color,#1769e0) !important;}
+/* The primary color is the ambient illumination, not the national flag stripes. */
+.staff-full .clock-frame {box-shadow:0 0 12px color-mix(in srgb,var(--staff-accent,#1769e0) 50%,transparent),0 0 32px color-mix(in srgb,var(--staff-accent,#1769e0) 38%,transparent),0 0 52px color-mix(in srgb,var(--staff-accent,#1769e0) 22%,transparent),0 10px 30px #0006;animation:kosaran-selected-accent-glow 5s ease-in-out infinite alternate;}
+@keyframes kosaran-selected-accent-glow {from{filter:drop-shadow(0 0 2px color-mix(in srgb,var(--staff-accent,#1769e0) 30%,transparent));}to{filter:drop-shadow(0 0 13px color-mix(in srgb,var(--staff-accent,#1769e0) 63%,transparent));}}
+@media(prefers-reduced-motion:reduce){.staff-full .clock-frame{animation:none}}
+
+/* Discreet bottom-left "About Me" popover: independent of staff/admin themes. */
+.kosaran-about-widget{
+  position:fixed;bottom:16px;left:18px;z-index:5000;
+  direction:rtl;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+  color:#f8fafc;text-align:right;
+}
+.kosaran-about-widget .kosaran-about-toggle{
+  display:block;width:auto;padding:7px 12px;border:1px solid rgba(235,209,154,.45);
+  border-radius:999px;background:rgba(16,29,43,.90);color:#f9f1df;
+  box-shadow:0 4px 15px rgba(0,0,0,.23);font-size:12px;line-height:1.6;
+  font-weight:650;letter-spacing:0;white-space:nowrap;
+  transition:background .15s ease,border-color .15s ease;
+}
+.kosaran-about-widget .kosaran-about-toggle:hover,
+.kosaran-about-widget .kosaran-about-toggle:focus-visible{
+  background:#263d50;border-color:#e8ca89;
+}
+.kosaran-about-panel{
+  position:absolute;bottom:calc(100% + 11px);left:0;
+  width:min(355px,calc(100vw - 24px));max-height:calc(100dvh - 85px);
+  overflow:auto;overscroll-behavior:contain;padding:18px;
+  background:linear-gradient(155deg,#203347,#131f30 78%);
+  border:1px solid rgba(238,208,147,.64);border-radius:18px;
+  box-shadow:0 18px 55px rgba(0,0,0,.34),0 2px 8px rgba(0,0,0,.17);
+  color:#f8fafc;
+}
+.kosaran-about-panel[hidden]{display:none}
+.kosaran-about-panel-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kosaran-about-panel-top h2{font-size:19px;font-weight:800;line-height:1.5;margin:0;color:#f5dba7}
+.kosaran-about-widget .kosaran-about-close{
+  background:rgba(255,255,255,.1);color:#fff;border-radius:9px;
+  width:32px;height:32px;padding:0;font-size:26px;line-height:1;
+}
+.kosaran-about-widget .kosaran-about-close:hover,
+.kosaran-about-widget .kosaran-about-close:focus-visible{background:rgba(255,255,255,.24)}
+.kosaran-about-portrait-wrap{text-align:center;margin:12px 0 17px}
+.kosaran-about-portrait{
+  width:134px;height:158px;object-fit:cover;object-position:center 29%;
+  border-radius:14px;border:2px solid #e5c68c;
+  box-shadow:0 8px 18px rgba(0,0,0,.28);
+}
+.kosaran-about-details{display:grid;gap:11px;font-size:14px;line-height:1.9}
+.kosaran-about-details p{margin:0;padding:9px 10px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.08);border-radius:10px;overflow-wrap:anywhere}
+.kosaran-about-label{color:#f5dba7;font-weight:800}
+.kosaran-about-details a{display:inline-block;color:#f9fafb;text-decoration:none;unicode-bidi:isolate}
+.kosaran-about-details a:hover{text-decoration:underline}
+.kosaran-about-widget button:focus-visible,
+.kosaran-about-widget a:focus-visible{outline:2px solid #f5dba7;outline-offset:3px}
+@media(max-width:600px){
+ .kosaran-about-widget{bottom:12px;left:12px}
+ .kosaran-about-panel{padding:15px;width:min(340px,calc(100vw - 24px))}
+}
+
+/* Only the admin employee action group has been added; existing layout stays unchanged. */
+.employee-action-buttons{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;min-width:330px}
+.employee-action-buttons .small-btn{white-space:nowrap;font-size:12px;padding:8px 10px}
+.employee-permanent-delete{background:#a61b28}
+.employee-permanent-delete:hover{background:#811321}
+@media(max-width:700px){.employee-action-buttons{min-width:250px;gap:6px}}
+
+/* Admin-only About Me editor, placed at the very end of the admin page. */
+.about-admin-layout{display:grid;grid-template-columns:minmax(180px,230px) minmax(0,1fr);gap:24px;align-items:start;margin-top:16px}
+.about-admin-photo{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.about-admin-photo img{width:160px;height:188px;object-fit:cover;object-position:center 29%;border:2px solid #d5b67f;border-radius:15px;box-shadow:0 7px 20px #0002}
+.about-admin-photo label{font-size:13px;color:#475467;line-height:1.7}
+.about-admin-photo input{max-width:100%;font-size:13px;direction:ltr}
+.about-admin-fields{display:flex;flex-direction:column;gap:8px}
+.about-admin-fields label{font-weight:700}
+.about-admin-fields input{width:100%;min-width:0;padding:12px;border:1px solid #d0d5dd;border-radius:10px;background:#fff}
+.about-admin-fields input:focus-visible{outline:2px solid #1769e0;outline-offset:1px}
+.about-admin-save{align-self:flex-start;margin-top:10px}
+.about-admin-save:disabled{opacity:.6;cursor:wait}
+@media(max-width:650px){.about-admin-layout{grid-template-columns:1fr;gap:14px}.about-admin-save{width:100%}}
+
+/* Admin attendance editing - scoped so existing UI keeps its original appearance. */
+.manual-attendance{margin:16px 0;padding:16px;border:1px solid #dce4ea;border-radius:12px;background:rgba(120,140,160,.055)}
+.manual-attendance h3{margin:0 0 12px;font-size:1.05rem}
+.manual-attendance-grid{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.manual-attendance-grid>div{flex:1 1 165px;min-width:150px}
+.manual-attendance-grid label{display:block;margin-bottom:6px}
+.manual-attendance-grid input,.manual-attendance-grid select{width:100%;min-height:42px}
+.manual-attendance-grid>button{min-height:42px}
+.attendance-time{width:140px;max-width:100%;display:block;margin:0 auto 6px;direction:ltr}
+.attendance-actions{display:flex;flex-direction:column;gap:6px}
+.records-table td{vertical-align:middle}
+.records-table td .small-btn{white-space:nowrap}
+@media(max-width:700px){.manual-attendance-grid>div{flex-basis:100%}.attendance-time{width:135px}}
